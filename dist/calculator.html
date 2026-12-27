@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Посчитайте стоимость товара или услуги с учётом количества, скидки и дополнительных расходов. Результат пересчитывается сразу, расчёт можно скопировать.">
+  <meta name="theme-color" content="#080810">
+
+  <title>Калькулятор стоимости товаров и услуг онлайн | LIFE TOOLS</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Калькулятор стоимости товаров и услуг онлайн | LIFE TOOLS">
+  <meta property="og:description" content="Посчитайте стоимость товара или услуги с учётом количества, скидки и дополнительных расходов. Результат пересчитывается сразу, расчёт можно скопировать.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Калькулятор стоимости товаров и услуг онлайн | LIFE TOOLS">
+  <meta name="twitter:description" content="Посчитайте стоимость товара или услуги с учётом количества, скидки и дополнительных расходов. Результат пересчитывается сразу, расчёт можно скопировать.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/calculator.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LIFE<span class="logo-accent">TOOLS</span></span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle"
+        aria-label="Открыть меню"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navigation" id="navigation">
+        <a href="index.html">Главная</a>
+        <a href="generator.html">Генератор объявлений</a>
+        <a href="calculator.html" class="is-active" aria-current="page">Калькулятор стоимости</a>
+        <a href="budget.html">Личный бюджет</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="generator-page">
+
+    <div class="container">
+
+      <div class="generator-heading">
+        <a href="index.html" class="back-link">← Главная</a>
+
+        <div class="eyebrow">LIFE TOOLS / COST CALCULATOR</div>
+
+        <h1>
+          Калькулятор <span>стоимости</span>
+        </h1>
+
+        <p>
+          Посчитай стоимость товара или услуги с учётом количества,
+          скидки и дополнительных расходов.
+        </p>
+      </div>
+
+      <div class="generator-layout">
+
+        <section class="generator-panel">
+
+          <div class="panel-heading">
+            <div class="tool-icon blue">⌗</div>
+            <div>
+              <h2>Данные расчёта</h2>
+              <p>Результат пересчитывается сразу</p>
+            </div>
+          </div>
+
+          <form id="costForm" novalidate>
+
+            <div class="form-group" id="groupName">
+              <label for="itemName">Название товара или услуги</label>
+
+              <input
+                type="text"
+                id="itemName"
+                maxlength="120"
+                placeholder="Например: Ремонт квартир под ключ"
+                autocomplete="off"
+              >
+
+              <small>Попадёт в заголовок скопированного расчёта.</small>
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group" id="groupPrice">
+                <label for="unitPrice">Цена за единицу, ₽</label>
+
+                <input
+                  type="number"
+                  id="unitPrice"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="5 000"
+                >
+
+                <span class="field-error" id="priceError">Цена не может быть отрицательной.</span>
+              </div>
+
+              <div class="form-group" id="groupQuantity">
+                <label for="quantity">Количество</label>
+
+                <input
+                  type="number"
+                  id="quantity"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="3"
+                >
+
+                <span class="field-error" id="quantityError">Количество не может быть отрицательным.</span>
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group" id="groupDiscount">
+                <label for="discount">Скидка, %</label>
+
+                <input
+                  type="number"
+                  id="discount"
+                  min="0"
+                  max="100"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="10"
+                >
+
+                <span class="field-error" id="discountError">Скидка — от 0 до 100%.</span>
+              </div>
+
+              <div class="form-group" id="groupExtra">
+                <label for="extraCosts">Дополнительные расходы, ₽</label>
+
+                <input
+                  type="number"
+                  id="extraCosts"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="Доставка, монтаж"
+                >
+
+                <span class="field-error" id="extraError">Расходы не могут быть отрицательными.</span>
+              </div>
+
+            </div>
+
+            <div class="tool-actions">
+              <button type="button" class="button button-primary" id="copyButton">
+                Скопировать результат <span>↗</span>
+              </button>
+
+              <button type="reset" class="button button-secondary" id="resetButton">
+                Очистить
+              </button>
+            </div>
+
+            <p class="form-note">
+              Бесплатно. Без регистрации. Данные обрабатываются в браузере.
+            </p>
+
+          </form>
+
+        </section>
+
+        <section class="result-panel" aria-live="polite">
+
+          <div class="result-heading">
+            <div>
+              <div class="eyebrow">YOUR RESULT</div>
+              <h2>Расчёт стоимости</h2>
+            </div>
+
+            <span class="result-indicator">● Пересчёт на лету</span>
+          </div>
+
+          <div class="total-card">
+            <span class="total-label">Итоговая стоимость</span>
+            <strong class="total-value" id="totalValue">0 ₽</strong>
+            <span class="total-note" id="totalNote">Заполни поля слева — сумма посчитается сама.</span>
+          </div>
+
+          <ul class="calc-rows">
+            <li>
+              <span>Стоимость без скидки</span>
+              <b id="baseValue">0 ₽</b>
+            </li>
+
+            <li class="is-minus">
+              <span id="discountLabel">Скидка</span>
+              <b id="discountValue">0 ₽</b>
+            </li>
+
+            <li>
+              <span>Дополнительные расходы</span>
+              <b id="extraValue">0 ₽</b>
+            </li>
+
+            <li>
+              <span>Цена за единицу со скидкой</span>
+              <b id="unitAfterValue">0 ₽</b>
+            </li>
+          </ul>
+
+          <p class="copy-status" id="copyStatus" role="status"></p>
+
+          <div class="result-tip">
+            <span>✦</span>
+            Расчёт справочный: проверь цену, скидку и дополнительные
+            расходы перед тем, как выставлять счёт.
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LIFE<span class="logo-accent">TOOLS</span></span>
+      </a>
+
+      <p>Smart tools for everyday life.</p>
+
+      <span class="copyright">
+        © <span id="currentYear"></span> LIFE TOOLS
+      </span>
+
+    </div>
+  </footer>
+
+</body>
+</html>

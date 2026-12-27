@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Доходы и расходы по категориям: остаток, процент расходов и сбережения считаются автоматически. Данные хранятся только в браузере, есть экспорт в CSV.">
+  <meta name="theme-color" content="#080810">
+
+  <title>Калькулятор личного бюджета онлайн | LIFE TOOLS</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Калькулятор личного бюджета онлайн | LIFE TOOLS">
+  <meta property="og:description" content="Доходы и расходы по категориям: остаток, процент расходов и сбережения считаются автоматически. Данные хранятся только в браузере, есть экспорт в CSV.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Калькулятор личного бюджета онлайн | LIFE TOOLS">
+  <meta name="twitter:description" content="Доходы и расходы по категориям: остаток, процент расходов и сбережения считаются автоматически. Данные хранятся только в браузере, есть экспорт в CSV.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/budget.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LIFE<span class="logo-accent">TOOLS</span></span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle"
+        aria-label="Открыть меню"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navigation" id="navigation">
+        <a href="index.html">Главная</a>
+        <a href="generator.html">Генератор объявлений</a>
+        <a href="calculator.html">Калькулятор стоимости</a>
+        <a href="budget.html" class="is-active" aria-current="page">Личный бюджет</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="generator-page">
+
+    <div class="container">
+
+      <div class="generator-heading">
+        <a href="index.html" class="back-link">← Главная</a>
+
+        <div class="eyebrow">LIFE TOOLS / PERSONAL BUDGET</div>
+
+        <h1>
+          Калькулятор <span>личного бюджета</span>
+        </h1>
+
+        <p>
+          Записывай доходы и расходы по категориям, следи за остатком
+          и нормой сбережений. Данные хранятся только в твоём браузере.
+        </p>
+      </div>
+
+      <!-- Сводка -->
+      <div class="budget-summary">
+
+        <div class="summary-card summary-card--income">
+          <span class="summary-label">Общий доход</span>
+          <strong class="summary-value" id="totalIncome">0 ₽</strong>
+          <span class="summary-note" id="incomeCount">0 операций</span>
+        </div>
+
+        <div class="summary-card summary-card--expense">
+          <span class="summary-label">Общие расходы</span>
+          <strong class="summary-value" id="totalExpense">0 ₽</strong>
+          <span class="summary-note" id="expenseCount">0 операций</span>
+        </div>
+
+        <div class="summary-card summary-card--balance">
+          <span class="summary-label">Остаток</span>
+          <strong class="summary-value" id="totalBalance">0 ₽</strong>
+          <span class="summary-note" id="balanceNote">доходы минус расходы</span>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Расходы от дохода</span>
+          <strong class="summary-value" id="expensePercent">0%</strong>
+          <span class="summary-note" id="percentNote">пока нет данных</span>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Сбережения</span>
+          <strong class="summary-value" id="totalSavings">0 ₽</strong>
+          <span class="summary-note" id="savingsNote">свободные деньги</span>
+        </div>
+
+      </div>
+
+      <div class="generator-layout">
+
+        <!-- Форма -->
+        <section class="generator-panel">
+
+          <div class="panel-heading">
+            <div class="tool-icon purple">◷</div>
+            <div>
+              <h2 id="formTitle">Новая операция</h2>
+              <p id="formSubtitle">Добавь доход или расход</p>
+            </div>
+          </div>
+
+          <form id="budgetForm" novalidate>
+
+            <div class="form-group">
+              <label>Тип операции</label>
+
+              <div class="type-switch">
+                <label>
+                  <input type="radio" name="opType" value="income" checked>
+                  <span>↑ Доход</span>
+                </label>
+
+                <label>
+                  <input type="radio" name="opType" value="expense">
+                  <span>↓ Расход</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Категория</label>
+
+              <select id="category"></select>
+            </div>
+
+            <div class="form-group" id="groupCustom" hidden>
+              <label for="customCategory">Своя категория</label>
+
+              <input
+                type="text"
+                id="customCategory"
+                maxlength="40"
+                placeholder="Например: Обучение"
+                autocomplete="off"
+              >
+
+              <span class="field-error" id="customError">Напиши название категории.</span>
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group" id="groupAmount">
+                <label for="amount">Сумма, ₽</label>
+
+                <input
+                  type="number"
+                  id="amount"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="25 000"
+                >
+
+                <span class="field-error" id="amountError">Введите сумму больше нуля.</span>
+              </div>
+
+              <div class="form-group" id="groupDate">
+                <label for="date">Дата</label>
+
+                <input type="date" id="date">
+
+                <span class="field-error" id="dateError">Укажите дату операции.</span>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="comment">Комментарий <span>(необязательно)</span></label>
+
+              <input
+                type="text"
+                id="comment"
+                maxlength="120"
+                placeholder="Например: аванс за декабрь"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="tool-actions">
+              <button type="submit" class="button button-primary" id="submitButton">
+                Добавить операцию <span>↗</span>
+              </button>
+
+              <button type="button" class="button button-secondary" id="cancelEdit" hidden>
+                Отмена
+              </button>
+            </div>
+
+            <p class="form-note">
+              Данные сохраняются в этом браузере и никуда не отправляются.
+            </p>
+
+          </form>
+
+        </section>
+
+        <!-- Список операций -->
+        <section class="list-panel">
+
+          <div class="result-heading">
+            <div>
+              <div class="eyebrow">YOUR OPERATIONS</div>
+              <h2>Все операции</h2>
+            </div>
+
+            <span class="result-indicator" id="operationsCount">0 записей</span>
+          </div>
+
+          <div class="segmented" id="typeFilter" role="group" aria-label="Тип операций">
+            <button type="button" class="is-active" data-filter="all">Все</button>
+            <button type="button" data-filter="income">Доходы</button>
+            <button type="button" data-filter="expense">Расходы</button>
+          </div>
+
+          <div class="list-toolbar">
+
+            <div class="form-group">
+              <label for="filterCategory">Категория</label>
+              <select id="filterCategory">
+                <option value="all">Все категории</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="periodFilter">Период</label>
+              <select id="periodFilter">
+                <option value="all">Весь период</option>
+                <option value="month">Этот месяц</option>
+                <option value="prevMonth">Прошлый месяц</option>
+                <option value="days30">Последние 30 дней</option>
+                <option value="year">Этот год</option>
+                <option value="custom">Свой диапазон</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="customRange" hidden>
+              <label for="dateFrom">Даты: с и по</label>
+
+              <div class="form-row">
+                <input type="date" id="dateFrom" aria-label="Дата с">
+                <input type="date" id="dateTo" aria-label="Дата по">
+              </div>
+            </div>
+
+          </div>
+
+          <ul class="operations" id="operationsList"></ul>
+
+          <p class="list-empty" id="listEmpty">
+            Пока нет ни одной операции.<br>
+            Добавь доход или расход — записи появятся здесь.
+          </p>
+
+          <div class="list-footer">
+            <button type="button" class="button button-secondary" id="exportButton">
+              Экспорт в CSV <span>↗</span>
+            </button>
+
+            <button type="button" class="button button-secondary" id="clearButton">
+              Очистить данные
+            </button>
+          </div>
+
+          <p class="copy-status" id="statusMessage" role="status"></p>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LIFE<span class="logo-accent">TOOLS</span></span>
+      </a>
+
+      <p>Smart tools for everyday life.</p>
+
+      <span class="copyright">
+        © <span id="currentYear"></span> LIFE TOOLS
+      </span>
+
+    </div>
+  </footer>
+
+</body>
+</html>

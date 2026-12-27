@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Заполните несколько полей — и получите готовый текст объявления о продаже товара или услуги. Три стиля подачи, копирование в один клик, без регистрации.">
+  <meta name="theme-color" content="#080810">
+
+  <title>Генератор объявлений онлайн — бесплатно | LIFE TOOLS</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Генератор объявлений онлайн — бесплатно | LIFE TOOLS">
+  <meta property="og:description" content="Заполните несколько полей — и получите готовый текст объявления о продаже товара или услуги. Три стиля подачи, копирование в один клик, без регистрации.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Генератор объявлений онлайн — бесплатно | LIFE TOOLS">
+  <meta name="twitter:description" content="Заполните несколько полей — и получите готовый текст объявления о продаже товара или услуги. Три стиля подачи, копирование в один клик, без регистрации.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/generator.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LIFE<span class="logo-accent">TOOLS</span></span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle"
+        aria-label="Открыть меню"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navigation" id="navigation">
+        <a href="index.html">Главная</a>
+        <a href="generator.html" class="is-active" aria-current="page">Генератор объявлений</a>
+        <a href="calculator.html">Калькулятор стоимости</a>
+        <a href="budget.html">Личный бюджет</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="generator-page">
+
+    <div class="container">
+
+      <div class="generator-heading">
+        <a href="index.html" class="back-link">← Главная</a>
+
+        <div class="eyebrow">LIFE TOOLS / TEXT GENERATOR</div>
+
+        <h1>
+          Генератор <span>объявлений</span>
+        </h1>
+
+        <p>
+          Заполни несколько полей и получи готовое
+          объявление для публикации.
+        </p>
+      </div>
+
+      <div class="generator-layout">
+
+        <section class="generator-panel">
+
+          <div class="panel-heading">
+            <div class="tool-icon purple">✎</div>
+            <div>
+              <h2>Информация об объявлении</h2>
+              <p>Заполни основные данные</p>
+            </div>
+          </div>
+
+          <form id="adForm">
+
+            <div class="form-group">
+              <label for="category">Категория объявления</label>
+
+              <select id="category" required>
+                <option value="service">Услуги</option>
+                <option value="product">Товары</option>
+                <option value="car">Автомобили</option>
+                <option value="property">Недвижимость</option>
+                <option value="job">Работа</option>
+                <option value="other">Другое</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Что предлагаешь?</label>
+
+              <input
+                type="text"
+                id="title"
+                maxlength="100"
+                placeholder="Например: Ремонт квартир под ключ"
+                required
+              >
+
+              <small>Коротко назови товар или услугу.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Описание</label>
+
+              <textarea
+                id="description"
+                rows="5"
+                maxlength="2000"
+                placeholder="Расскажи о преимуществах, особенностях и условиях..."
+                required
+              ></textarea>
+
+              <small>Не добавляй сведения, которые не соответствуют действительности.</small>
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label for="price">Цена</label>
+
+                <input
+                  type="text"
+                  id="price"
+                  maxlength="40"
+                  placeholder="Например: от 5 000 ₽"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="location">Город</label>
+
+                <input
+                  type="text"
+                  id="location"
+                  maxlength="80"
+                  placeholder="Например: Екатеринбург"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="style">Стиль объявления</label>
+
+              <select id="style">
+                <option value="professional">Профессиональный</option>
+                <option value="friendly">Дружелюбный</option>
+                <option value="short">Краткий и конкретный</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact">Контакт для связи (необязательно)</label>
+
+              <input
+                type="text"
+                id="contact"
+                maxlength="100"
+                placeholder="Телефон, Telegram или другой контакт"
+              >
+            </div>
+
+            <button type="submit" class="button button-primary generate-button">
+              ✦ Создать объявление
+            </button>
+
+            <p class="form-note">
+              Бесплатно. Без регистрации. Данные обрабатываются в браузере.
+            </p>
+
+          </form>
+
+        </section>
+
+        <section class="result-panel" aria-live="polite">
+
+          <div class="result-heading">
+            <div>
+              <div class="eyebrow">YOUR RESULT</div>
+              <h2>Готовое объявление</h2>
+            </div>
+
+            <span class="result-indicator">● Результат</span>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">✧</div>
+            <h3>Здесь появится твой текст</h3>
+            <p>
+              Заполни форму слева и нажми
+              «Создать объявление».
+            </p>
+          </div>
+
+          <div id="resultContent" class="result-content" hidden>
+
+            <div class="result-toolbar">
+              <span>ТВОЁ ОБЪЯВЛЕНИЕ</span>
+              <span id="characterCount">0 символов</span>
+            </div>
+
+            <div
+              id="generatedText"
+              class="generated-text"
+            ></div>
+
+            <button
+              type="button"
+              id="copyButton"
+              class="button button-primary copy-button"
+            >
+              <span id="copyButtonText">Копировать текст</span>
+              <span>↗</span>
+            </button>
+
+            <p id="copyStatus" class="copy-status" role="status"></p>
+
+          </div>
+
+          <div class="result-tip">
+            <span>✦</span>
+            Перед публикацией проверь факты,
+            цену и контактные данные.
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LIFE<span class="logo-accent">TOOLS</span></span>
+      </a>
+
+      <p>Smart tools for everyday life.</p>
+      <span class="copyright">
+        © <span id="currentYear"></span> LIFE TOOLS
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
