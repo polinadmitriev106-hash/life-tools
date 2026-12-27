@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/generator.js" defer></script>
+  <script src="assets/js/generator-pro.js" defer></script>
 </head>
 
 <body>
@@ -72,6 +73,19 @@
           Заполни несколько полей и получи готовое
           объявление для публикации.
         </p>
+
+        <div class="mode-switch" id="modeSwitch" role="group" aria-label="Режим генератора">
+          <button type="button" class="mode-option is-active" data-mode="free" aria-pressed="true">
+            FREE
+          </button>
+          <button type="button" class="mode-option" data-mode="pro" aria-pressed="false">
+            PRO <span class="mode-badge">тест</span>
+          </button>
+        </div>
+
+        <div class="mode-note" id="modeNote">
+          Бесплатный режим: три стиля подачи и один готовый текст.
+        </div>
       </div>
 
       <div class="generator-layout">
@@ -87,6 +101,10 @@
           </div>
 
           <form id="adForm">
+
+            <!-- Режим читает и генератор, и PRO-скрипт: это единственная
+                 ниточка между ними, кроме самой формы. -->
+            <input type="hidden" id="generatorMode" value="free">
 
             <div class="form-group">
               <label for="category">Категория объявления</label>
@@ -165,7 +183,20 @@
               </select>
             </div>
 
-            <div class="form-group">
+            <!-- Появляется только в режиме PRO -->
+            <div class="form-group" id="avitoGroup" hidden>
+              <label class="checkbox-field" for="avitoMode">
+                <input type="checkbox" id="avitoMode">
+                <span>Подготовить под правила Авито</span>
+              </label>
+
+              <small>
+                Уберём эмодзи и лишние знаки, обрежем заголовок до 50 знаков
+                и не подставим контакты в текст.
+              </small>
+            </div>
+
+            <div class="form-group" id="contactGroup">
               <label for="contact">Контакт для связи (необязательно)</label>
 
               <input
@@ -176,7 +207,7 @@
               >
             </div>
 
-            <button type="submit" class="button button-primary generate-button">
+            <button type="submit" class="button button-primary generate-button" id="generateButton">
               ✦ Создать объявление
             </button>
 
@@ -230,6 +261,21 @@
             </button>
 
             <p id="copyStatus" class="copy-status" role="status"></p>
+
+          </div>
+
+          <!-- Результат режима PRO: три варианта текста. Показывается
+               вместо бесплатного блока, они никогда не видны разом. -->
+          <div id="proResultContent" class="result-content pro-result" hidden>
+
+            <div class="result-toolbar">
+              <span>ТРИ ВАРИАНТА ТЕКСТА</span>
+              <span id="proModeLabel"></span>
+            </div>
+
+            <div id="proVariants" class="pro-variants"></div>
+
+            <p id="proStatus" class="copy-status pro-status" role="status"></p>
 
           </div>
 

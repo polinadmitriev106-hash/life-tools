@@ -106,6 +106,15 @@ function createAdvertisement(data) {
 
 if (form) {
   form.addEventListener("submit", (event) => {
+    // В режиме PRO форму обрабатывает assets/js/generator-pro.js.
+    // Здесь мы просто уходим с дороги: бесплатный текст не должен
+    // появиться поверх PRO-вариантов.
+    const modeField = document.getElementById("generatorMode");
+
+    if (modeField && modeField.value === "pro") {
+      return;
+    }
+
     event.preventDefault();
 
     const data = {

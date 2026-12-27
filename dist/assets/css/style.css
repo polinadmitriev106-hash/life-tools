@@ -1068,3 +1068,173 @@ button {
   }
 }
 
+/* =========================================================
+   PRO-РЕЖИМ ГЕНЕРАТОРА
+   Всё новое оформлено классами, а не по идентификаторам:
+   поля формы выше стилизованы через #id и повторяются там
+   четырьмя списками — этот блок их не касается.
+   ========================================================= */
+
+.mode-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 26px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.mode-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.mode-option:hover {
+  color: var(--text);
+}
+
+.mode-option.is-active {
+  background: linear-gradient(100deg, #a78bfa, #7088ff);
+  color: #0d0d17;
+}
+
+.mode-badge {
+  padding: 1px 6px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .14);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.mode-option.is-active .mode-badge {
+  background: rgba(13, 13, 23, .22);
+}
+
+.mode-note {
+  max-width: 470px;
+  margin: 13px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Поле-галочка режима Авито */
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #e2dff2;
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+
+/* Три варианта текста */
+
+.pro-variants {
+  display: grid;
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.variant-card {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .02);
+}
+
+.variant-card.is-avito {
+  border-color: rgba(167, 139, 250, .28);
+}
+
+.variant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.variant-name {
+  color: #cbb9ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.variant-count {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.variant-text {
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  /* место под полосу прокрутки: иначе на Windows она ложится на текст */
+  padding-right: 6px;
+  scrollbar-gutter: stable;
+  color: #e6e3f3;
+  font-size: 12.5px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.variant-copy {
+  width: 100%;
+  margin-top: 11px;
+  border: 0;
+  cursor: pointer;
+}
+
+.variant-status {
+  min-height: 15px;
+  margin-top: 7px;
+  color: #a7e9be;
+  font-size: 10px;
+  text-align: center;
+}
+
+.pro-status {
+  text-align: left;
+  line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+  .mode-option {
+    padding: 8px 14px;
+    font-size: 11px;
+  }
+
+  .variant-text {
+    max-height: 200px;
+  }
+}
+
